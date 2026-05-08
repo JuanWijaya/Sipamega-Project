@@ -1,0 +1,115 @@
+'use client';
+import Link from 'next/link';
+import { FileArchive, Shield, Cloud, BarChart3, ArrowRight } from 'lucide-react';
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-primary-950 via-primary-800 to-primary-600 relative overflow-hidden flex flex-col">
+      {/* Background decorations */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary-400/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 -left-20 w-72 h-72 bg-accent-400/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-primary-300/10 rounded-full blur-3xl" />
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px',
+          }}
+        />
+      </div>
+
+      {/* Header */}
+      <header className="relative z-10 px-6 py-5 flex items-center justify-between max-w-6xl mx-auto w-full">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-accent-400 rounded-xl flex items-center justify-center shadow-lg">
+            <FileArchive className="w-5 h-5 text-primary-900" />
+          </div>
+          <div>
+            <span className="font-display font-bold text-white text-lg leading-none block">SIPAMEGA</span>
+            <span className="text-primary-300 text-xs">Desa Megaluh</span>
+          </div>
+        </div>
+        <Link href="/login" className="text-sm font-semibold text-primary-200 hover:text-white transition-colors">
+          Masuk →
+        </Link>
+      </header>
+
+      {/* Hero */}
+      <main className="relative z-10 flex-1 flex items-center justify-center px-6 py-16">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-8 animate-fade-in">
+            <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
+            <span className="text-white/80 text-xs font-medium">Sistem Pengelolaan Arsip Digital</span>
+          </div>
+
+          {/* Title */}
+          <h1
+            className="font-display font-extrabold text-white mb-6 leading-none animate-slide-up"
+            style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', animationDelay: '0.1s', opacity: 0, animationFillMode: 'forwards' }}
+          >
+            SIPAMEGA
+          </h1>
+
+          <p
+            className="text-primary-200 text-lg md:text-xl max-w-2xl mx-auto mb-4 leading-relaxed animate-slide-up"
+            style={{ animationDelay: '0.2s', opacity: 0, animationFillMode: 'forwards' }}
+          >
+            Sistem e-Arsip Berbasis Web Desa Megaluh
+          </p>
+          <p
+            className="text-primary-300/70 text-sm md:text-base max-w-xl mx-auto mb-12 animate-slide-up"
+            style={{ animationDelay: '0.3s', opacity: 0, animationFillMode: 'forwards' }}
+          >
+            Kelola surat masuk, surat keluar, dan arsip desa secara digital — cepat, aman, dan terorganisir.
+          </p>
+
+          {/* CTA */}
+          <div
+            className="animate-slide-up"
+            style={{ animationDelay: '0.4s', opacity: 0, animationFillMode: 'forwards' }}
+          >
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-3 bg-accent-400 hover:bg-accent-500 text-primary-900 font-bold px-8 py-4 rounded-2xl text-base transition-all duration-200 active:scale-95 shadow-xl shadow-accent-400/30 group"
+            >
+              Masuk ke Sistem
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          {/* Features */}
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-20 animate-slide-up"
+            style={{ animationDelay: '0.5s', opacity: 0, animationFillMode: 'forwards' }}
+          >
+            {[
+              { icon: Cloud, title: 'Cloud Storage', desc: 'File tersimpan aman di Google Drive' },
+              { icon: BarChart3, title: 'Terorganisir', desc: 'Data tercatat rapi di Google Sheets' },
+              { icon: Shield, title: 'Aman & Terpercaya', desc: 'Akses hanya untuk admin desa' },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div
+                key={title}
+                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-left hover:bg-white/10 transition-colors"
+              >
+                <div className="w-10 h-10 bg-primary-500/40 rounded-xl flex items-center justify-center mb-3">
+                  <Icon className="w-5 h-5 text-accent-400" />
+                </div>
+                <h3 className="font-bold text-white text-sm mb-1">{title}</h3>
+                <p className="text-primary-300 text-xs leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 text-center py-6 text-primary-400 text-xs">
+        © {new Date().getFullYear()} SIPAMEGA — Pemerintah Desa Megaluh
+      </footer>
+    </div>
+  );
+}
