@@ -28,5 +28,5 @@ export default function ArsipPage() {
         <ArsipTable data={data} loading={loading} /> 
       </div>
     </AppLayout>
-  );
+  ); 
 }
