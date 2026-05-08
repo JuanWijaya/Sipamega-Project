@@ -25,7 +25,7 @@ export default function ArsipPage() {
             {data.length} dokumen
           </span>
         </div>
-        <ArsipTable data={data} loading={loading} />
+        <ArsipTable data={data} loading={loading} /> 
       </div>
     </AppLayout>
   );
