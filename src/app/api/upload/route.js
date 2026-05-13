@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import { getDriveClient, getSheetsClient } from '@/lib/google';
+import { getSheetsClient } from '@/lib/google';
 import { SHEET_HEADERS, SHEET_NAME } from '@/lib/constants';
-import { Readable } from 'stream';
+import { v2 as cloudinary } from 'cloudinary';
+
+// Konfigurasi Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 function generateId() {
   return `DOC-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
@@ -24,7 +31,6 @@ async function ensureSheetHeaders(sheets) {
       });
     }
   } catch {
-    // Sheet may not exist, try to create header anyway
     await sheets.spreadsheets.values.update({
       spreadsheetId,
       range: `${SHEET_NAME}!A1`,
@@ -34,8 +40,28 @@ async function ensureSheetHeaders(sheets) {
   }
 }
 
+// Upload buffer ke Cloudinary
+function uploadToCloudinary(buffer, filename) {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'sipamega-arsip',
+        public_id: `${Date.now()}-${filename.replace(/[^a-zA-Z0-9._-]/g, '_')}`,
+        resource_type: 'auto',
+        use_filename: true,
+        unique_filename: false,
+        access_mode: 'public',
+      },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      }
+    );
+    uploadStream.end(buffer);
+  });
+}
+
 export async function POST(request) {
-  // Cek session
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ message: 'Tidak terautentikasi.' }, { status: 401 });
@@ -56,56 +82,12 @@ export async function POST(request) {
       return NextResponse.json({ message: 'Semua field wajib diisi.' }, { status: 400 });
     }
 
-    // Upload ke Google Drive
-    const drive = getDriveClient();
-    const folderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
-
+    // Upload ke Cloudinary
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    const stream = Readable.from(buffer);
 
-    // Upload file (tanpa parents dulu — workaround untuk Service Account quota issue)
-    const driveResponse = await drive.files.create({
-      requestBody: {
-        name: file.name,
-        mimeType: file.type,
-      },
-      media: {
-        mimeType: file.type,
-        body: stream,
-      },
-      fields: 'id, webViewLink',
-      supportsAllDrives: true,
-    });
-
-    const fileId = driveResponse.data.id;
-
-    // Pindahkan file ke folder tujuan
-    await drive.files.update({
-      fileId,
-      addParents: folderId,
-      removeParents: 'root',
-      supportsAllDrives: true,
-      fields: 'id, parents',
-    });
-
-    // Ambil webViewLink setelah dipindah
-    const fileMeta = await drive.files.get({
-      fileId,
-      fields: 'webViewLink',
-      supportsAllDrives: true,
-    });
-    const fileLink = fileMeta.data.webViewLink;
-
-    // Buat file bisa diakses siapa saja dengan link
-    await drive.permissions.create({
-      fileId,
-      requestBody: {
-        role: 'reader',
-        type: 'anyone',
-      },
-      supportsAllDrives: true,
-    });
+    const cloudResult = await uploadToCloudinary(buffer, file.name);
+    const fileLink = cloudResult.secure_url;
 
     // Simpan ke Google Sheets
     const sheets = getSheetsClient();

@@ -5,7 +5,7 @@ import AppLayout from '@/components/AppLayout';
 import { JENIS_DOKUMEN, KATEGORI } from '@/lib/constants';
 import {
   Upload, FileText, CheckCircle, AlertCircle, X,
-  CloudUpload, ArrowLeft, ArrowRight, Loader2
+  CloudUpload, ArrowLeft, ArrowRight, Loader2, FileArchive
 } from 'lucide-react';
 
 const STEPS = ['Isi Formulir', 'Verifikasi', 'Selesai'];
