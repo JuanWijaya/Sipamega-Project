@@ -29,7 +29,7 @@ export const SHEET_HEADERS = [
   'Tanggal Upload',
   'Diunggah Oleh',
   'Nama File',
-  'Link Google Drive',
+  'Link File',
 ];
 
 export const SHEET_NAME = 'Arsip';

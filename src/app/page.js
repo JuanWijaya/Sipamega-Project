@@ -87,7 +87,7 @@ export default function HomePage() {
             style={{ animationDelay: '0.5s', opacity: 0, animationFillMode: 'forwards' }}
           >
             {[
-              { icon: Cloud, title: 'Cloud Storage', desc: 'File tersimpan aman di Google Drive' },
+              { icon: Cloud, title: 'Cloud Storage', desc: 'File tersimpan aman di cloud storage' },
               { icon: BarChart3, title: 'Terorganisir', desc: 'Data tercatat rapi di Google Sheets' },
               { icon: Shield, title: 'Aman & Terpercaya', desc: 'Akses hanya untuk admin desa' },
             ].map(({ icon: Icon, title, desc }) => (

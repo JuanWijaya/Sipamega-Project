@@ -1,7 +1,10 @@
 'use client';
 import { useState } from 'react';
-import { Search, ExternalLink, FileText, ChevronLeft, ChevronRight } from 'lucide-react';
-import { KATEGORI } from '@/lib/constants';
+import {
+  Search, ExternalLink, FileText, ChevronLeft, ChevronRight,
+  Pencil, Trash2, X, Save, Loader2, AlertTriangle
+} from 'lucide-react';
+import { KATEGORI, JENIS_DOKUMEN } from '@/lib/constants';
 
 function getBadgeClass(jenis) {
   if (jenis === 'Surat Masuk') return 'badge-masuk';
@@ -11,10 +14,163 @@ function getBadgeClass(jenis) {
 
 const PAGE_SIZE = 10;
 
-export default function ArsipTable({ data, loading }) {
+// Modal Edit
+function EditModal({ item, onClose, onSaved }) {
+  const jenisValue = {
+    'Surat Masuk': 'surat_masuk',
+    'Surat Keluar': 'surat_keluar',
+    'Data Induk': 'data_induk',
+  }[item.jenisDokumen] || 'surat_masuk';
+
+  const [form, setForm] = useState({
+    jenisDokumen: jenisValue,
+    kategori: item.kategori,
+    noDokumen: item.noDokumen,
+    kode: item.kode === '-' ? '' : item.kode,
+    perihal: item.perihal,
+    dariKepada: item.dariKepada,
+    tanggalDokumen: item.tanggalDokumen,
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const setField = (k, v) => setForm(p => ({ ...p, [k]: v }));
+
+  const handleSave = async () => {
+    if (!form.jenisDokumen || !form.kategori || !form.noDokumen || !form.perihal || !form.dariKepada || !form.tanggalDokumen) {
+      setError('Semua field wajib diisi.'); return;
+    }
+    setLoading(true); setError('');
+    try {
+      const res = await fetch(`/api/arsip/${item.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (res.ok) { onSaved(); onClose(); }
+      else setError(data.message || 'Gagal menyimpan.');
+    } catch { setError('Terjadi kesalahan.'); }
+    finally { setLoading(false); }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto animate-slide-up">
+        <div className="flex items-center justify-between p-6 border-b border-primary-100">
+          <h3 className="font-display font-bold text-primary-800">Edit Data Surat</h3>
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-primary-50 text-primary-400">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="label">Jenis Dokumen</label>
+              <select value={form.jenisDokumen} onChange={e => setField('jenisDokumen', e.target.value)} className="input-field">
+                {JENIS_DOKUMEN.map(j => <option key={j.value} value={j.value}>{j.label}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="label">Kategori</label>
+              <select value={form.kategori} onChange={e => setField('kategori', e.target.value)} className="input-field">
+                <option value="">-- Pilih --</option>
+                {KATEGORI.map(k => <option key={k.value} value={k.label}>{k.label}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="label">No. Dokumen</label>
+              <input type="text" value={form.noDokumen} onChange={e => setField('noDokumen', e.target.value)} className="input-field" />
+            </div>
+            <div>
+              <label className="label">Kode</label>
+              <input type="text" value={form.kode} onChange={e => setField('kode', e.target.value)} placeholder="Opsional" className="input-field" />
+            </div>
+          </div>
+          <div>
+            <label className="label">Perihal</label>
+            <input type="text" value={form.perihal} onChange={e => setField('perihal', e.target.value)} className="input-field" />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="label">Dari / Kepada</label>
+              <input type="text" value={form.dariKepada} onChange={e => setField('dariKepada', e.target.value)} className="input-field" />
+            </div>
+            <div>
+              <label className="label">Tanggal Dokumen</label>
+              <input type="date" value={form.tanggalDokumen} onChange={e => setField('tanggalDokumen', e.target.value)} className="input-field" />
+            </div>
+          </div>
+
+          {error && (
+            <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+              <AlertTriangle className="w-4 h-4 text-red-500 flex-shrink-0" />
+              <p className="text-red-600 text-sm">{error}</p>
+            </div>
+          )}
+        </div>
+
+        <div className="flex gap-3 justify-end p-6 border-t border-primary-100">
+          <button onClick={onClose} className="btn-secondary">Batal</button>
+          <button onClick={handleSave} disabled={loading} className="btn-primary flex items-center gap-2">
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Modal Konfirmasi Hapus
+function DeleteModal({ item, onClose, onDeleted }) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleDelete = async () => {
+    setLoading(true); setError('');
+    try {
+      const res = await fetch(`/api/arsip/${item.id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (res.ok) { onDeleted(); onClose(); }
+      else setError(data.message || 'Gagal menghapus.');
+    } catch { setError('Terjadi kesalahan.'); }
+    finally { setLoading(false); }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm animate-slide-up">
+        <div className="p-6 text-center">
+          <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Trash2 className="w-7 h-7 text-red-500" />
+          </div>
+          <h3 className="font-display font-bold text-primary-800 text-lg mb-2">Hapus Dokumen?</h3>
+          <p className="text-primary-500 text-sm mb-1">Dokumen berikut akan dihapus permanen:</p>
+          <p className="text-primary-800 font-semibold text-sm bg-primary-50 rounded-xl px-4 py-2 mb-4">{item.perihal}</p>
+          <p className="text-red-500 text-xs">⚠️ File dan data tidak dapat dipulihkan.</p>
+
+          {error && <p className="text-red-500 text-sm mt-3">{error}</p>}
+        </div>
+        <div className="flex gap-3 p-6 pt-0">
+          <button onClick={onClose} className="btn-secondary flex-1">Batal</button>
+          <button onClick={handleDelete} disabled={loading} className="btn-danger flex-1 flex items-center justify-center gap-2">
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+            Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ArsipTable({ data, loading, onRefresh }) {
   const [search, setSearch] = useState('');
   const [filterKategori, setFilterKategori] = useState('');
   const [page, setPage] = useState(1);
+  const [editItem, setEditItem] = useState(null);
+  const [deleteItem, setDeleteItem] = useState(null);
 
   const filtered = data.filter(item => {
     const q = search.toLowerCase();
@@ -36,6 +192,24 @@ export default function ArsipTable({ data, loading }) {
 
   return (
     <div>
+      {/* Edit Modal */}
+      {editItem && (
+        <EditModal
+          item={editItem}
+          onClose={() => setEditItem(null)}
+          onSaved={() => { onRefresh(); setEditItem(null); }}
+        />
+      )}
+
+      {/* Delete Modal */}
+      {deleteItem && (
+        <DeleteModal
+          item={deleteItem}
+          onClose={() => setDeleteItem(null)}
+          onDeleted={() => { onRefresh(); setDeleteItem(null); }}
+        />
+      )}
+
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <div className="relative flex-1">
@@ -76,7 +250,7 @@ export default function ArsipTable({ data, loading }) {
                   <th className="text-left px-4 py-3 text-xs font-bold text-primary-500 uppercase tracking-wider hidden md:table-cell">Kategori</th>
                   <th className="text-left px-4 py-3 text-xs font-bold text-primary-500 uppercase tracking-wider hidden lg:table-cell">Dari / Kepada</th>
                   <th className="text-left px-4 py-3 text-xs font-bold text-primary-500 uppercase tracking-wider hidden lg:table-cell">Tanggal</th>
-                  <th className="text-center px-4 py-3 text-xs font-bold text-primary-500 uppercase tracking-wider">File</th>
+                  <th className="text-center px-4 py-3 text-xs font-bold text-primary-500 uppercase tracking-wider">Aksi</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-primary-50">
@@ -92,15 +266,31 @@ export default function ArsipTable({ data, loading }) {
                     <td className="px-4 py-3 text-primary-500 text-xs hidden md:table-cell">{item.kategori}</td>
                     <td className="px-4 py-3 text-primary-500 text-xs hidden lg:table-cell">{item.dariKepada}</td>
                     <td className="px-4 py-3 text-primary-500 text-xs hidden lg:table-cell">{item.tanggalDokumen}</td>
-                    <td className="px-4 py-3 text-center">
-                      {item.linkDrive ? (
-                        <a href={item.linkDrive} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-8 h-8 bg-primary-100 hover:bg-primary-200 text-primary-600 rounded-lg transition-colors">
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      ) : (
-                        <span className="text-primary-200 text-xs">—</span>
-                      )}
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-center gap-1">
+                        {/* Lihat File */}
+                        {item.linkFile && (
+                          <a href={item.linkFile} target="_blank" rel="noopener noreferrer"
+                            title="Lihat File"
+                            className="w-8 h-8 flex items-center justify-center bg-primary-100 hover:bg-primary-200 text-primary-600 rounded-lg transition-colors">
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {/* Edit */}
+                        <button
+                          onClick={() => setEditItem(item)}
+                          title="Edit"
+                          className="w-8 h-8 flex items-center justify-center bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors">
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        {/* Hapus */}
+                        <button
+                          onClick={() => setDeleteItem(item)}
+                          title="Hapus"
+                          className="w-8 h-8 flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-500 rounded-lg transition-colors">
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

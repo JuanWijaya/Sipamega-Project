@@ -288,7 +288,7 @@ export default function UploadPage() {
               <FileArchive className="w-6 h-6 text-primary-900" />
             </div>
             <h2 className="font-display font-extrabold text-primary-800 text-2xl mb-2">Berhasil Diunggah!</h2>
-            <p className="text-primary-400 text-sm mb-2">Dokumen telah tersimpan di Google Drive dan tercatat di Google Sheets.</p>
+            <p className="text-primary-400 text-sm mb-2">Dokumen berhasil tersimpan dan tercatat di sistem arsip.</p>
             {uploadResult?.id && (
               <p className="text-primary-500 text-xs mb-6">ID Dokumen: <span className="font-mono font-bold">{uploadResult.id}</span></p>
             )}
@@ -299,7 +299,7 @@ export default function UploadPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-semibold mb-6 underline underline-offset-2"
               >
-                Lihat File di Google Drive →
+                Lihat File →
               </a>
             )}
             <div className="flex gap-3 justify-center">

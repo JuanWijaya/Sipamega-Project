@@ -17,12 +17,10 @@ export async function GET(request) {
     });
 
     const rows = res.data.values || [];
-    if (rows.length <= 1) {
-      return NextResponse.json({ data: [] });
-    }
+    if (rows.length <= 1) return NextResponse.json({ data: [] });
 
-    // Skip header row (index 0)
-    const data = rows.slice(1).map(row => ({
+    const data = rows.slice(1).map((row, index) => ({
+      rowIndex: index + 2, // baris di sheet (1=header, 2=data pertama)
       id: row[0] || '',
       jenisDokumen: row[1] || '',
       kategori: row[2] || '',
@@ -34,10 +32,9 @@ export async function GET(request) {
       tanggalUpload: row[8] || '',
       uploadedBy: row[9] || '',
       namaFile: row[10] || '',
-      linkDrive: row[11] || '',
-    })).reverse(); // Terbaru di atas
+      linkFile: row[11] || '',
+    })).reverse();
 
-    // Filter berdasarkan query param jenis
     const { searchParams } = new URL(request.url);
     const jenis = searchParams.get('jenis');
     const filtered = jenis ? data.filter(d => d.jenisDokumen === jenis) : data;
