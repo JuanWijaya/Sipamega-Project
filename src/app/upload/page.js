@@ -1,11 +1,12 @@
 'use client';
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import AppLayout from '@/components/AppLayout';
 import { JENIS_DOKUMEN, KATEGORI } from '@/lib/constants';
 import {
   Upload, FileText, CheckCircle, AlertCircle, X,
-  CloudUpload, ArrowLeft, ArrowRight, Loader2, FileArchive
+  CloudUpload, ArrowLeft, ArrowRight, Loader2
 } from 'lucide-react';
 
 const STEPS = ['Isi Formulir', 'Verifikasi', 'Selesai'];
@@ -284,9 +285,7 @@ export default function UploadPage() {
             <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="w-10 h-10 text-green-500" />
             </div>
-            <div className="w-12 h-12 bg-accent-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <FileArchive className="w-6 h-6 text-primary-900" />
-            </div>
+            <Image src="/logo.png" alt="SIPAMEGA" width={56} height={56} className="mx-auto mb-4" />
             <h2 className="font-display font-extrabold text-primary-800 text-2xl mb-2">Berhasil Diunggah!</h2>
             <p className="text-primary-400 text-sm mb-2">Dokumen berhasil tersimpan dan tercatat di sistem arsip.</p>
             {uploadResult?.id && (

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { FileArchive, Shield, Cloud, BarChart3, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { Shield, Cloud, BarChart3, ArrowRight } from 'lucide-react';
 
 export default function HomePage() {
   return (
@@ -24,9 +25,7 @@ export default function HomePage() {
       {/* Header */}
       <header className="relative z-10 px-6 py-5 flex items-center justify-between max-w-6xl mx-auto w-full">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-accent-400 rounded-xl flex items-center justify-center shadow-lg">
-            <FileArchive className="w-5 h-5 text-primary-900" />
-          </div>
+          <Image src="/logo.png" alt="SIPAMEGA Logo" width={44} height={44} className="rounded-xl" />
           <div>
             <span className="font-display font-bold text-white text-lg leading-none block">SIPAMEGA</span>
             <span className="text-primary-300 text-xs">Desa Megaluh</span>
@@ -44,6 +43,11 @@ export default function HomePage() {
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-8 animate-fade-in">
             <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
             <span className="text-white/80 text-xs font-medium">Sistem Pengelolaan Arsip Digital</span>
+          </div>
+
+          {/* Logo */}
+          <div className="animate-slide-up mb-6" style={{ animationDelay: '0.05s', opacity: 0, animationFillMode: 'forwards' }}>
+            <Image src="/logo.png" alt="SIPAMEGA Logo" width={140} height={140} className="mx-auto drop-shadow-2xl rounded-2xl" />
           </div>
 
           {/* Title */}
@@ -74,7 +78,7 @@ export default function HomePage() {
           >
             <Link
               href="/login"
-              className="inline-flex items-center gap-3 bg-accent-400 hover:bg-accent-500 text-primary-900 font-bold px-8 py-4 rounded-2xl text-base transition-all duration-200 active:scale-95 shadow-xl shadow-accent-400/30 group"
+              className="inline-flex items-center gap-3 bg-accent-400 hover:bg-accent-500 text-primary-950 font-bold px-8 py-4 rounded-2xl text-base transition-all duration-200 active:scale-95 shadow-xl shadow-accent-400/30 group"
             >
               Masuk ke Sistem
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

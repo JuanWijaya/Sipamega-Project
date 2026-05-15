@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { FileArchive, Eye, EyeOff, LogIn, AlertCircle, ArrowLeft } from 'lucide-react';
+import Image from 'next/image';
+import { Eye, EyeOff, LogIn, AlertCircle, ArrowLeft } from 'lucide-react';
 
 export default function LoginPage() {
   const [form, setForm] = useState({ username: '', password: '' });
@@ -60,9 +61,7 @@ export default function LoginPage() {
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
           {/* Logo */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-accent-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-accent-400/30">
-              <FileArchive className="w-8 h-8 text-primary-900" />
-            </div>
+            <Image src="/logo.png" alt="SIPAMEGA Logo" width={80} height={80} className="mx-auto mb-4 drop-shadow-lg" />
             <h1 className="font-display font-extrabold text-white text-2xl">SIPAMEGA</h1>
             <p className="text-primary-300 text-sm mt-1">Masuk ke sistem arsip</p>
           </div>
@@ -128,7 +127,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-accent-400 hover:bg-accent-500 disabled:opacity-60 text-primary-900 font-bold py-3 rounded-xl transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 mt-2 shadow-lg shadow-accent-400/20"
+              className="w-full bg-accent-400 hover:bg-accent-500 disabled:opacity-60 text-primary-950 font-bold py-3 rounded-xl transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 mt-2 shadow-lg shadow-accent-400/20"
             >
               {loading ? (
                 <span className="w-5 h-5 border-2 border-primary-700 border-t-transparent rounded-full animate-spin" />

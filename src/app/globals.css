@@ -19,8 +19,8 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: #f8faf9;
-  color: #1b4b3a;
+  background-color: #f5f7fb;
+  color: #111e3e;
 }
 
 /* Scrollbar styling */
@@ -28,10 +28,10 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f0f9f4;
+  background: #eef3fb;
 }
 ::-webkit-scrollbar-thumb {
-  background: #8dcdb2;
+  background: #809fda;
   border-radius: 3px;
 }
 

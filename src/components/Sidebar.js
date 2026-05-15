@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import {
-  FileArchive, LayoutDashboard, Upload, FolderOpen,
-  ArrowDownToLine, ArrowUpFromLine, LogOut, X, Menu, User, Settings
+  LayoutDashboard, Upload, FolderOpen,
+  ArrowDownToLine, ArrowUpFromLine, Database, LogOut, X, Menu, User
 } from 'lucide-react';
 
 const navItems = [
@@ -13,6 +14,7 @@ const navItems = [
   { href: '/arsip', icon: FolderOpen, label: 'Semua Arsip' },
   { href: '/surat-masuk', icon: ArrowDownToLine, label: 'Surat Masuk' },
   { href: '/surat-keluar', icon: ArrowUpFromLine, label: 'Surat Keluar' },
+  { href: '/data-induk', icon: Database, label: 'Data Induk' },
 ];
 
 export default function Sidebar({ username }) {
@@ -54,9 +56,7 @@ export default function Sidebar({ username }) {
         {/* Logo */}
         <div className="p-6 border-b border-primary-800">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-accent-400 rounded-xl flex items-center justify-center flex-shrink-0">
-              <FileArchive className="w-5 h-5 text-primary-900" />
-            </div>
+            <Image src="/logo.png" alt="SIPAMEGA Logo" width={36} height={36} className="rounded-lg flex-shrink-0" />
             <div>
               <span className="font-display font-extrabold text-white text-base leading-none block">SIPAMEGA</span>
               <span className="text-primary-400 text-xs">Desa Megaluh</span>
