@@ -14,7 +14,7 @@ export default function AppLayout({ children, title }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-primary-100">
       <Sidebar username={username} />
       <div className="lg:ml-64 flex flex-col min-h-screen">
         <Topbar username={username} title={title} />

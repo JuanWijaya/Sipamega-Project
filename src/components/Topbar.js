@@ -11,7 +11,7 @@ export default function Topbar({ username, title }) {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-primary-100 flex items-center justify-between px-6 sticky top-0 z-20">
+    <header className="h-16 bg-primary-50 border-b border-primary-200 flex items-center justify-between px-6 sticky top-0 z-20">
       {/* Title */}
       <div className="ml-10 lg:ml-0">
         <h1 className="font-display font-bold text-primary-900 text-base">{title}</h1>
