@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import AppLayout from '@/components/AppLayout';
 import { FileArchive, ArrowDownToLine, ArrowUpFromLine, Layers, Clock, ExternalLink } from 'lucide-react';
 
@@ -45,10 +44,7 @@ export default function DashboardPage() {
     <AppLayout title="Dashboard">
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-primary-600 to-primary-500 rounded-2xl p-6 mb-6 text-white relative overflow-hidden">
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-20">
-          <Image src="/logo.png" alt="" width={120} height={120} />
-        </div>
-        <div className="relative z-10">
+        <div>
           <p className="text-primary-100 text-sm font-medium mb-1">Selamat Datang di</p>
           <h2 className="font-display font-extrabold text-2xl mb-1">SIPAMEGA</h2>
           <p className="text-primary-100 text-sm">Sistem e-Arsip Berbasis Web — Desa Megaluh</p>
