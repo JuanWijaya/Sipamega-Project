@@ -25,6 +25,8 @@ export default function HomePage() {
       {/* Header */}
       <header className="relative z-10 px-6 py-5 flex items-center justify-between max-w-6xl mx-auto w-full">
         <div className="flex items-center gap-3">
+          <Image src="/logo-unesa.png" alt="Logo UNESA" width={44} height={44} className="rounded-xl object-contain" />
+          <Image src="/logo-jombang.png" alt="Logo Kabupaten Jombang" width={44} height={44} className="rounded-xl object-contain" />
           <Image src="/logo.png" alt="SIPAMEGA Logo" width={44} height={44} className="rounded-xl" />
           <div>
             <span className="font-display font-bold text-primary-900 text-lg leading-none block">SIPAMEGA</span>
@@ -110,10 +112,6 @@ export default function HomePage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 text-center py-6 text-primary-400 text-xs">
-        © {new Date().getFullYear()} SIPAMEGA — Pemerintah Desa Megaluh
-      </footer>
     </div>
   );
 }

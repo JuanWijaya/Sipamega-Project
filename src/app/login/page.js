@@ -61,7 +61,11 @@ export default function LoginPage() {
         <div className="bg-white border border-primary-100 rounded-3xl p-8 shadow-xl shadow-primary-900/5">
           {/* Logo */}
           <div className="text-center mb-8">
-            <Image src="/logo.png" alt="SIPAMEGA Logo" width={80} height={80} className="mx-auto mb-4 drop-shadow-md rounded-xl" />
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <Image src="/logo-unesa.png" alt="Logo UNESA" width={56} height={56} className="object-contain" />
+              <Image src="/logo-jombang.png" alt="Logo Kabupaten Jombang" width={56} height={56} className="object-contain" />
+              <Image src="/logo.png" alt="SIPAMEGA Logo" width={56} height={56} className="drop-shadow-md rounded-xl" />
+            </div>
             <h1 className="font-display font-extrabold text-primary-900 text-2xl">SIPAMEGA</h1>
             <p className="text-primary-500 text-sm mt-1">Masuk ke sistem arsip</p>
           </div>
