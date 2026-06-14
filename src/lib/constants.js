@@ -14,6 +14,7 @@ export const KATEGORI = [
   { value: 'kesehatan', label: 'Kesehatan' },
   { value: 'pendidikan', label: 'Pendidikan' },
   { value: 'pertanian', label: 'Pertanian' },
+  { value: 'spj', label: 'SPJ' },
   { value: 'lainnya', label: 'Lainnya' },
 ];
 
