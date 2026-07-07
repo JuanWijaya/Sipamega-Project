@@ -133,6 +133,14 @@ export async function POST(request) {
     });
   } catch (err) {
     console.error('Upload error:', err);
+    
+    // Deteksi error private key / credential
+    if (err.message?.includes('DECODER') || err.message?.includes('unsupported') || err.message?.includes('PEM')) {
+      return NextResponse.json({ 
+        message: 'Gagal mengunggah dokumen: Format GOOGLE_PRIVATE_KEY tidak valid. Pastikan private key disalin dengan benar dari file JSON service account.' 
+      }, { status: 500 });
+    }
+    
     return NextResponse.json({ message: 'Gagal mengunggah dokumen: ' + err.message }, { status: 500 });
   }
 }
